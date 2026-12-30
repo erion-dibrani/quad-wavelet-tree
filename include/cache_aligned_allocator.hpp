@@ -19,4 +19,8 @@ struct cache_aligned_allocator {
     void deallocate(element_type* ptr, [[maybe_unused]] std::size_t n_bytes) {
         ::operator delete[](ptr, ALIGNMENT);
     }
+
+    // libc++ (macOS) compares allocators when moving vectors; this allocator has no state, so all are equal
+    template <typename other_type>
+    bool operator==(const cache_aligned_allocator<other_type>&) const { return true; }
 };
